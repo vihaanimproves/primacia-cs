@@ -1,0 +1,588 @@
+/* ==========================================================================
+   Primacía · Coming Soon
+   ========================================================================== */
+
+:root {
+  --brand: #A24E51;
+  --brand-deep: #8C4245;
+  --bg: #EAECE9;
+  --card: #FFFFFF;
+  --blush: #FFE7EB;
+  --field: #FEFCFB;
+  --line: #F5E4E7;
+  --page: #FFFFFF;         /* the white page around the box */
+  --frame-border: #E2E4E1; /* thin outline of the box */
+
+  --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Everything is sized in rem, so the whole box scales as one piece.
+   The box is ~61rem tall, so capping 1rem at 82.5vh / 61.5 keeps the box
+   at about 82% of the screen height. To resize the whole box, change 82.5
+   in both lines below. The width-based part keeps it sensible on narrow
+   screens, and 8.5px is a floor so text never gets unreadable on very
+   short screens (e.g. a phone held sideways). */
+html {
+  font-size: clamp(13.5px, 3.45vw, 17.5px); /* fallback for older browsers */
+  font-size: max(8.5px, min(clamp(13.5px, 3.45vw, 17.5px), calc(82.5vh / 61.5)));
+  font-size: max(8.5px, min(clamp(13.5px, 3.45vw, 17.5px), calc(82.5svh / 61.5)));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 4vw, 56px);
+  background: var(--page);
+  color: var(--brand);
+  font-family: var(--font);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- The box ---------- */
+
+/* Holds the whole design; sits in the middle of the white page
+   (centred vertically when there's room, scrolls normally when there isn't). */
+.frame {
+  width: 100%;
+  max-width: 30rem;
+  margin: auto;
+  background: var(--bg);
+  border: 1px solid var(--frame-border);
+}
+
+/* ---------- Top bar ---------- */
+
+.announce {
+  background: var(--brand);
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em; /* balances the trailing letter-space so it sits truly centred */
+  padding: 0.75rem 1rem;
+  line-height: 1.2;
+}
+
+/* ---------- Inside the box ---------- */
+
+.page {
+  padding: 1.35rem 1.375rem 0;
+  text-align: center;
+}
+
+/* ---------- Brand ---------- */
+
+.brand__logo {
+  margin: 0;
+  line-height: 0;
+}
+
+.brand__logo img {
+  display: inline-block;
+  width: 9.6rem;
+  height: auto;
+}
+
+.brand__tagline {
+  margin: 0.55rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.27em;
+  text-indent: 0.27em;
+  text-transform: uppercase;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  margin-top: 1.7rem;
+}
+
+.hero p {
+  margin: 0;
+}
+
+.hero__lead {
+  font-size: 1.075rem;
+  line-height: 1.75;
+}
+
+.hero__title {
+  margin-top: 0.3rem !important;
+  font-size: 3.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+/* The big round-dot colon from the design, drawn with two circles */
+.hero__colon {
+  position: relative;
+  display: inline-block;
+  width: 0.2em;
+  height: 0.66em;
+  margin: 0 0.26em 0 0.24em;
+  vertical-align: baseline;
+}
+
+.hero__colon::before,
+.hero__colon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.hero__colon::before { top: 0; }
+.hero__colon::after  { bottom: 0; }
+
+/* ---------- Checklist ---------- */
+
+.checklist {
+  list-style: none;
+  margin: 1.8rem 0 0;
+  padding: 0.2rem 1.05rem;
+  background: var(--card);
+  border-radius: 1rem;
+  text-align: left;
+}
+
+.checklist__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 3.15rem;
+  padding: 0.55rem 0;
+  font-size: 1.06rem;
+  line-height: 1.35;
+}
+
+.checklist__item + .checklist__item {
+  border-top: 1px solid var(--line);
+}
+
+.tick {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: max(1.5px, 0.125rem) solid var(--brand);
+  border-radius: 0.4rem;
+  background: #fff;
+  transition: background-color 0.25s ease;
+}
+
+.tick svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tick path {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+}
+
+.is-done .tick {
+  background: var(--brand);
+}
+
+.is-done .tick path {
+  stroke-dashoffset: 0;
+}
+
+/* The live tick (third item) */
+.is-ticking .tick {
+  animation: tick-pop 0.55s var(--ease-out);
+}
+
+.is-ticking .tick path {
+  transition: stroke-dashoffset 0.4s 0.12s ease-out;
+}
+
+@keyframes tick-pop {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(0.8); }
+  65%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Sparkle burst (particles are created by script.js) */
+.sparkles {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sparkle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  will-change: transform, opacity;
+}
+
+.sparkle--dot {
+  border-radius: 50%;
+}
+
+.sparkle-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: max(1.5px, 0.15rem) solid var(--brand);
+  border-radius: 0.45rem;
+  will-change: transform, opacity;
+}
+
+/* ---------- "Just because" ---------- */
+
+.because {
+  margin: 1.35rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  letter-spacing: 0.12em;
+}
+
+.because span,
+.because strong {
+  display: block;
+}
+
+.because strong {
+  font-weight: 700;
+}
+
+/* ---------- Waitlist card ---------- */
+
+.offer {
+  margin-top: 1.05rem;
+  padding: 1.15rem 1.05rem 1rem;
+  background: var(--blush);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.offer__title {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.field {
+  margin-bottom: 0.6rem;
+  text-align: left;
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  height: 2.85rem;
+  padding: 0 0.85rem;
+  border: 1.5px solid transparent;
+  border-radius: 0.65rem;
+  background: var(--field);
+  color: var(--brand-deep);
+  font: inherit;
+  font-size: 1rem; /* script.js stops iOS from zooming in on these fields */
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease;
+}
+
+.field input::placeholder {
+  color: var(--brand);
+  opacity: 0.85;
+}
+
+.field input:focus {
+  border-color: rgba(162, 78, 81, 0.5);
+  box-shadow: 0 0 0 0.25rem rgba(162, 78, 81, 0.12);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--brand);
+}
+
+/* Keep autofilled fields on-brand instead of browser yellow/blue */
+.field input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px var(--field) inset;
+  -webkit-text-fill-color: var(--brand-deep);
+}
+
+.field__error {
+  margin: 0.35rem 0.25rem 0.1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.field__error:empty {
+  display: none;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Button */
+.btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 3rem;
+  margin-top: 0.8rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--brand-deep);
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.btn__label,
+.btn__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-out);
+}
+
+.btn__label {
+  text-indent: 0.14em;
+}
+
+.btn__loading {
+  opacity: 0;
+  transform: translateY(70%);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+}
+
+/* Soft light sweep while loading */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, 0.2) 50%, transparent 75%);
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 0.32em;
+  padding-top: 0.15em;
+}
+
+.dots i {
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 50%;
+  background: currentColor;
+  animation: dot-bounce 1s ease-in-out infinite;
+}
+
+.dots i:nth-child(2) { animation-delay: 0.15s; }
+.dots i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes dot-bounce {
+  0%, 70%, 100% { transform: translateY(0);    opacity: 0.45; }
+  35%           { transform: translateY(-0.32em); opacity: 1; }
+}
+
+@keyframes sweep {
+  to { transform: translateX(100%); }
+}
+
+/* Loading state (class is set on the form) */
+.is-loading .btn {
+  cursor: progress;
+  background: var(--brand);
+  transform: none;
+}
+
+.is-loading .btn__label {
+  opacity: 0;
+  transform: translateY(-70%);
+}
+
+.is-loading .btn__loading {
+  opacity: 1;
+  transform: none;
+}
+
+.is-loading .btn::after {
+  opacity: 1;
+  animation: sweep 1.3s ease-in-out infinite;
+}
+
+.is-loading .field input {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.form-error {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.offer__fine {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+/* Success */
+.success {
+  padding: 0.75rem 0.5rem 0.95rem;
+}
+
+.success:focus {
+  outline: none;
+}
+
+.success__title {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.success__text {
+  max-width: 21.5rem;
+  margin: 0.7rem auto 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  padding: 1.25rem 0 2.2rem;
+}
+
+.footer a {
+  color: var(--brand);
+  font-size: 0.875rem;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.footer a:hover,
+.footer a:focus-visible {
+  text-decoration: underline;
+}
+
+.footer a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Small phones ---------- */
+
+@media (max-width: 380px) {
+  body { padding: 10px; }
+  .page { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .checklist { padding-left: 0.85rem; padding-right: 0.85rem; }
+  .checklist__item { font-size: 1rem; gap: 0.7rem; }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
