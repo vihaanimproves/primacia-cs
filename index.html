@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Primacía · Handmade Press-On Nails · Coming Soon</title>
   <meta name="description" content="Handmade press-on nails, opening soon. Join the waitlist and get 10% off your first set.">
+  <meta name="theme-color" content="#A24E51" media="(max-width: 600px)">
   <meta name="theme-color" content="#FFFFFF">
+
+  <!-- Lets the page fade in: hides it for a moment until script.js starts the fade.
+       Safety net: everything shows after 2.5s no matter what. -->
+  <script>
+    document.documentElement.classList.add("js-anim");
+    setTimeout(function () { document.documentElement.classList.add("is-loaded"); }, 2500);
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,28 +31,28 @@
 
       <!-- Brand -->
       <header class="brand">
-        <h1 class="brand__logo">
+        <h1 class="brand__logo reveal" style="--i: 1">
           <img src="assets/primacia-logo.png" alt="Primacía" width="554" height="140">
         </h1>
-        <p class="brand__tagline">Handmade press-on nails</p>
+        <p class="brand__tagline reveal" style="--i: 2">Handmade press-on nails</p>
       </header>
 
       <!-- Hero -->
       <section class="hero">
-        <p class="hero__lead">Stop saving the good stuff for later.</p>
-        <p class="hero__lead">From today</p>
-        <p class="hero__title">First<span class="hero__colon" aria-hidden="true"></span><span class="sr-only"> : </span>You</p>
+        <p class="hero__lead reveal" style="--i: 3">Stop saving the good stuff for later.</p>
+        <p class="hero__lead reveal" style="--i: 4">From today</p>
+        <p class="hero__title reveal" style="--i: 5">First<span class="hero__colon" aria-hidden="true"></span><span class="sr-only"> : </span>You</p>
       </section>
 
       <!-- Checklist -->
-      <ul class="checklist" aria-label="Your list">
-        <li class="checklist__item is-done">
+      <ul class="checklist reveal" style="--i: 6" aria-label="Your list">
+        <li class="checklist__item is-done" data-preticked>
           <span class="tick" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M7.2 12.4l3.1 3.1 6.5-6.6"/></svg>
           </span>
           <span><span class="sr-only">Done: </span>Wear that new dress</span>
         </li>
-        <li class="checklist__item is-done">
+        <li class="checklist__item is-done" data-preticked>
           <span class="tick" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M7.2 12.4l3.1 3.1 6.5-6.6"/></svg>
           </span>
@@ -60,14 +68,14 @@
       </ul>
 
       <!-- Tagline -->
-      <p class="because">
+      <p class="because reveal" style="--i: 7">
         <span>No big reason.</span>
         <span>No special occasion.</span>
         <strong>Just because.</strong>
       </p>
 
       <!-- Waitlist -->
-      <section class="offer" id="waitlist" aria-labelledby="offer-title">
+      <section class="offer reveal" style="--i: 8" id="waitlist" aria-labelledby="offer-title">
 
         <form class="offer__form" id="waitlist-form" novalidate>
           <h2 class="offer__title" id="offer-title">10% off your first set</h2>
@@ -121,7 +129,7 @@
       <!-- Screen-reader status updates -->
       <p class="sr-only" id="wl-status" aria-live="polite"></p>
 
-      <footer class="footer">
+      <footer class="footer reveal" style="--i: 9">
         <a href="https://www.instagram.com/primaciabeauty/" target="_blank" rel="noopener noreferrer">Follow @primaciabeauty</a>
       </footer>
 

@@ -339,4 +339,13 @@
     await showSuccess();
     await tickWaitlistItem();
   });
+
+  /* ---------- Fade-in on load ---------- */
+
+  // Start the fade-in once the font has loaded (so text doesn't change shape
+  // mid-fade), or after 0.7s at most so a slow connection never holds it up.
+  const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+  Promise.race([fontsReady, wait(700)]).then(() => {
+    document.documentElement.classList.add("is-loaded");
+  });
 })();
