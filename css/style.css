@@ -47,6 +47,11 @@
   --rose-soft:    #B06A67;   /* large accent words on light grounds, 3:1 or better */
   --pink-on-rose: #E6BDB8;   /* large accent words on rose-brown, 3.3:1 */
 
+  /* Coming Soon page: three type sizes only */
+  --fs-large:  clamp(3.4rem, 8.9vw, 9.8rem);            /* PRIMACÍA wordmark */
+  --fs-medium: clamp(1rem, .8rem + .75vw, 1.4rem);      /* FIRST : YOU, COMING SOON */
+  --fs-small:  clamp(.85rem, .7rem + .25vw, .95rem);    /* top-left label, brand line */
+
   --font-display: "League Spartan", "Futura", "Century Gothic", sans-serif;
   --font-body:    "Poppins", "Helvetica Neue", Arial, sans-serif;
 
@@ -98,19 +103,19 @@ body.is-leaving { opacity: 0; }
 .wordmark {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(3.4rem, 8.9vw, 9.8rem);
+  font-size: var(--fs-large);
   line-height: .9;
   letter-spacing: -0.035em;
 }
 
 .tagline {
-  font-size: clamp(1rem, 1.6vw, 1.6rem);
+  font-size: var(--fs-medium);
   letter-spacing: .1em;
 }
 
 .coming-soon {
   text-transform: uppercase;
-  font-size: clamp(.85rem, 1.32vw, 1.35rem);
+  font-size: var(--fs-medium);
   letter-spacing: .62em;
   margin-right: -.62em;          /* balance the trailing letter-spacing */
 }
@@ -154,13 +159,16 @@ body.is-leaving { opacity: 0; }
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
-  place-items: center;
-  padding: 6vh 1.5rem;
+  grid-template-rows: auto 1fr auto;   /* corner rows top and bottom, wordmark in the middle */
+  gap: 2rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 4vw, 3rem);
 }
 
 .home__content {
   position: relative;
   z-index: 2;
+  align-self: center;
+  justify-self: center;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -170,7 +178,83 @@ body.is-leaving { opacity: 0; }
 .home .wordmark    { line-height: .8; }
 .home .tagline     { margin-top: clamp(.1rem, .3vw, .3rem); }
 .home .coming-soon { margin-top: clamp(1.8rem, 3.8vw, 3.7rem); }
-.home .btn         { margin-top: clamp(1.1rem, 1.9vw, 1.8rem); }
+.home .socials     { margin-top: clamp(1.1rem, 1.9vw, 1.8rem); }
+.home .slogan      { margin-top: clamp(1.2rem, 2.2vw, 2rem); }
+
+/* Empty bottom row as tall as the top bar, so the centre block sits mid-screen */
+.home::after {
+  content: "";
+  height: 26px;
+}
+
+/* Top corners: label + nail icons */
+.home__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.home__label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.nails {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.nail {
+  width: 16px;
+  height: 26px;
+  stroke: var(--rose-brown);
+  stroke-width: 1.4;
+}
+.nail--rose   { fill: var(--rose-brown); }
+.nail--dusty  { fill: var(--dusty-pink); }
+.nail--powder { fill: var(--powder-pink); }
+.nail--bare   { fill: none; }
+.nail--butter { fill: var(--butter); }
+.nail__tip    { fill: var(--rose-brown); }
+
+.slogan {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.slogan span { display: block; }
+
+/* Social icons under "Coming Soon": outline glyphs in the wordmark colour */
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: clamp(.75rem, 1.4vw, 1.25rem);
+}
+.social {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  color: var(--rose-ink);              /* same as the PRIMACÍA wordmark */
+  transition: color .3s var(--ease), transform .4s var(--ease);
+}
+.social svg {
+  width: 40px;
+  height: 40px;
+}
+.social:hover {
+  color: var(--rose-dark);
+  transform: translateY(-3px);
+}
+.social:active { transform: translateY(0); }
+.social:focus-visible { outline: 2px solid var(--rose-brown); outline-offset: 2px; border-radius: 14px; }
 
 /* Entrance: the wordmark rises out of its baseline, the rest follows */
 .js .anim {
@@ -438,10 +522,10 @@ body.is-leaving { opacity: 0; }
 
 /* Coming Soon in portrait (phones and tablets): bigger type */
 @media (orientation: portrait) and (max-width: 1100px) {
-  .home .wordmark { font-size: min(16vw, 8.5rem); }
-  .home .tagline { font-size: clamp(1rem, 3vw, 1.5rem); }
-  .home .coming-soon { font-size: clamp(.8rem, 2.3vw, 1.2rem); letter-spacing: .5em; margin-right: -.5em; }
+  .home { --fs-large: min(16vw, 8.5rem); --fs-medium: clamp(1rem, 3vw, 1.4rem); }
+  .home .coming-soon { letter-spacing: .5em; margin-right: -.5em; }
   .home .btn { font-size: clamp(.85rem, 2.1vw, 1.05rem); }
+  .home .socials { margin-top: clamp(1.1rem, 3.5vw, 1.8rem); }
 }
 
 @media (max-width: 900px) {
@@ -457,6 +541,13 @@ body.is-leaving { opacity: 0; }
 }
 
 @media (max-width: 700px) {
+  /* Coming Soon corners: bottom row stacks and centres on phones */
+  .home__label,
+  .slogan { letter-spacing: .12em; }
+  .nail { width: 13px; height: 21px; }
+  .nails { gap: 5px; }
+  .home::after { height: 21px; }
+
   .btn { gap: 1.1rem; padding: .8rem 1.5rem .8rem 1.8rem; }
   .btn--back { padding: .8rem 1.8rem .8rem 1.5rem; }
   .trait { padding: 1.2rem; }
