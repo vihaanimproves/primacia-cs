@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Primacía · Handmade Press-On Nails · Coming Soon</title>
   <meta name="description" content="Handmade press-on nails, opening soon. Join the waitlist and get 10% off your first set.">
-  <meta name="theme-color" content="#A24E51" media="(max-width: 600px)">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#A24E51">
 
   <!-- Lets the page fade in: hides it for a moment until script.js starts the fade.
        Safety net: everything shows after 2.5s no matter what. -->
@@ -22,8 +21,24 @@
 </head>
 <body>
 
-  <!-- The box: everything in the design lives inside this -->
+  <!-- Page wrapper: fills the screen in the grey background colour -->
   <div class="frame">
+
+    <!-- Background nail shapes: decoration, shown on desktop only -->
+    <div class="nails" aria-hidden="true">
+      <svg width="0" height="0" focusable="false">
+        <symbol id="nail" viewBox="0 0 60 100">
+          <path fill="currentColor" d="M30 0C46 0 60 30 60 56C60 83 47 100 30 100C13 100 0 83 0 56C0 30 14 0 30 0Z"/>
+          <path class="nail__shine" d="M19.5 15C15.5 24 13 33 12 45"/>
+        </symbol>
+      </svg>
+      <svg class="nail nail--left" focusable="false"><use href="#nail"/></svg>
+      <svg class="nail nail--top-left" focusable="false"><use href="#nail"/></svg>
+      <svg class="nail nail--top-right nail--rose" focusable="false"><use href="#nail"/></svg>
+      <svg class="nail nail--right nail--rose" focusable="false"><use href="#nail"/></svg>
+      <svg class="nail nail--bottom-left nail--rose" focusable="false"><use href="#nail"/></svg>
+      <svg class="nail nail--bottom-right" focusable="false"><use href="#nail"/></svg>
+    </div>
 
     <div class="announce" role="note">Coming soon</div>
 
@@ -36,6 +51,9 @@
         </h1>
         <p class="brand__tagline reveal" style="--i: 2">Handmade press-on nails</p>
       </header>
+
+      <!-- Left column on desktop (on phones the two columns simply stack) -->
+      <div class="col">
 
       <!-- Hero -->
       <section class="hero">
@@ -67,6 +85,11 @@
         </li>
       </ul>
 
+      </div><!-- /.col -->
+
+      <!-- Right column on desktop -->
+      <div class="col">
+
       <!-- Tagline -->
       <p class="because reveal" style="--i: 7">
         <span>No big reason.</span>
@@ -80,14 +103,14 @@
         <form class="offer__form" id="waitlist-form" novalidate>
           <h2 class="offer__title" id="offer-title">10% off your first set</h2>
 
-          <div class="field">
+          <div class="field field--half">
             <label class="sr-only" for="wl-name">Name</label>
             <input id="wl-name" name="name" type="text" placeholder="Name"
                    autocomplete="name" required aria-describedby="wl-name-error">
             <p class="field__error" id="wl-name-error"></p>
           </div>
 
-          <div class="field">
+          <div class="field field--half">
             <label class="sr-only" for="wl-email">Email address</label>
             <input id="wl-email" name="email" type="email" placeholder="Email address"
                    autocomplete="email" inputmode="email" required aria-describedby="wl-email-error">
@@ -121,16 +144,22 @@
 
         <div class="success" id="waitlist-success" tabindex="-1" hidden>
           <h2 class="success__title">Ticked off.</h2>
-          <p class="success__text">You’re on the list. Your 10% off is waiting for launch day.</p>
+          <p class="success__text"><span>You’re on the list.</span> <span>Your 10% off is waiting for launch day.</span></p>
+          <!-- "Join the waitlist" turns into this button after a successful signup -->
+          <a class="btn" id="follow-btn" href="https://www.instagram.com/primaciabeauty/" target="_blank" rel="noopener noreferrer">
+            <span class="btn__label">Follow @primaciabeauty on Instagram</span>
+          </a>
         </div>
 
       </section>
+
+      </div><!-- /.col -->
 
       <!-- Screen-reader status updates -->
       <p class="sr-only" id="wl-status" aria-live="polite"></p>
 
       <footer class="footer reveal" style="--i: 9">
-        <a href="https://www.instagram.com/primaciabeauty/" target="_blank" rel="noopener noreferrer">Follow @primaciabeauty</a>
+        <a href="https://www.instagram.com/primaciabeauty/" target="_blank" rel="noopener noreferrer">@primaciabeauty</a>
       </footer>
 
     </main>

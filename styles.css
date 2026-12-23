@@ -10,8 +10,6 @@
   --blush: #FFE7EB;
   --field: #FEFCFB;
   --line: #F5E4E7;
-  --page: #FFFFFF;         /* the white page around the box */
-  --frame-border: #E2E4E1; /* thin outline of the box */
 
   --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -27,30 +25,35 @@
   display: none !important;
 }
 
-/* Everything is sized in rem, so the whole box scales as one piece.
+/* Everything is sized in rem, so the whole page scales as one piece.
 
-   DESKTOP: the box is ~61rem tall, so capping 1rem at 95vh / 61.5 makes the
-   box about 95% of the screen height. To resize the box on desktop, change
-   95 in both lines below. 3vw stops it getting too wide in narrow windows,
-   and 8.5px is a floor so text never gets unreadable on very short screens.
+   TABLETS AND NARROW WINDOWS (one column): the page is ~60.5rem tall, so
+   setting 1rem to 100vh / 61 makes everything as big as it can be while
+   still fitting the screen with no scrolling. A smaller number than 61 makes
+   everything bigger (and it may start to scroll); a bigger number makes it
+   smaller. Change it in both lines below. 3vw keeps it sensible in narrow
+   windows, 24px stops it getting huge on very tall screens, and 9px is a
+   floor so text never gets unreadable on very short windows.
 
-   PHONES: see "Phones: full screen" near the end of this file. */
+   PHONES and DESKTOP set their own size: see "Phones" and "Desktop" near
+   the end of this file. */
 html {
   font-size: 16px; /* fallback for older browsers */
-  font-size: max(8.5px, min(3vw, calc(95vh / 61.5)));
-  font-size: max(8.5px, min(3vw, calc(95svh / 61.5)));
+  font-size: max(9px, min(3vw, 24px, calc(100vh / 61)));
+  font-size: max(9px, min(3vw, 24px, calc(100svh / 61)));
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+html,
+body {
+  background: var(--bg);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  padding: clamp(8px, 2vh, 24px) clamp(14px, 4vw, 56px);
-  background: var(--page);
   color: var(--brand);
   font-family: var(--font);
   line-height: 1.5;
@@ -70,16 +73,12 @@ body {
   border: 0;
 }
 
-/* ---------- The box ---------- */
+/* ---------- Page wrapper ---------- */
 
-/* Holds the whole design; sits in the middle of the white page
-   (centred vertically when there's room, scrolls normally when there isn't). */
+/* Fills the whole screen in the grey background colour */
 .frame {
-  width: 100%;
-  max-width: 30rem;
-  margin: auto;
-  background: var(--bg);
-  border: 1px solid var(--frame-border);
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 /* ---------- Top bar ---------- */
@@ -97,7 +96,7 @@ body {
   line-height: 1.2;
 }
 
-/* ---------- Inside the box ---------- */
+/* ---------- Content column (centred) ---------- */
 
 .page {
   max-width: 30rem;
@@ -523,7 +522,7 @@ body {
 
 /* Success */
 .success {
-  padding: 0.75rem 0.5rem 0.95rem;
+  padding: 0.75rem 0 0.15rem;
 }
 
 .success:focus {
@@ -542,6 +541,21 @@ body {
   margin: 0.7rem auto 0;
   font-size: 1rem;
   line-height: 1.55;
+}
+
+/* The Instagram button. Not in capitals: the handle reads better in lowercase,
+   and the longer text has to fit on one line on small phones. */
+.success .btn {
+  margin-top: 1.3rem;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.success .btn__label {
+  text-indent: 0;
+  white-space: nowrap;
 }
 
 /* ---------- Footer ---------- */
@@ -568,30 +582,13 @@ body {
   border-radius: 2px;
 }
 
-/* ---------- Phones: full screen ---------- */
+/* ---------- Phones ---------- */
 
-/* On phones (and phones held sideways) the design fills the whole screen:
-   no white page, no outline, and text sized from the screen width. */
+/* On phones (and phones held sideways) text is sized from the screen width
+   so it stays easy to read; the page scrolls a little if it needs to. */
 @media (max-width: 600px), (pointer: coarse) and (max-height: 500px) {
   html {
     font-size: clamp(14px, 3.75vw, 17.5px);
-  }
-
-  html,
-  body {
-    background: var(--bg);
-  }
-
-  body {
-    padding: 0;
-  }
-
-  .frame {
-    max-width: none;
-    min-height: 100vh;
-    min-height: 100svh;
-    margin: 0;
-    border: 0;
   }
 }
 
@@ -599,6 +596,7 @@ body {
   .page { padding-left: 0.9rem; padding-right: 0.9rem; }
   .checklist { padding-left: 0.85rem; padding-right: 0.85rem; }
   .checklist__item { font-size: 1rem; gap: 0.7rem; }
+  .success .btn { font-size: min(0.92rem, 3.7vw); }
 }
 
 /* ---------- Fade-in on load ---------- */
@@ -606,8 +604,7 @@ body {
 /* Pieces marked .reveal fade up one after another, in the order set by --i
    in index.html. Nothing is hidden unless script can run (the "js-anim"
    class is added by a tiny script in the <head>). */
-.js-anim:not(.is-loaded) .reveal,
-.js-anim:not(.is-loaded) .frame {
+.js-anim:not(.is-loaded) .reveal {
   opacity: 0;
 }
 
@@ -627,33 +624,6 @@ body {
   }
 }
 
-/* Desktop: the box itself rises gently out of the white page first */
-.is-loaded .frame {
-  animation: frame-in 0.8s var(--ease-out) backwards;
-}
-
-@keyframes frame-in {
-  from {
-    opacity: 0;
-    transform: translateY(1.25rem) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Phones: the screen is already grey, so only the content fades in */
-@media (max-width: 600px), (pointer: coarse) and (max-height: 500px) {
-  .js-anim:not(.is-loaded) .frame {
-    opacity: 1;
-  }
-
-  .is-loaded .frame {
-    animation: none;
-  }
-}
-
 /* The two ticks that are already done draw themselves in, one after the other */
 .is-loaded [data-preticked] .tick path {
   animation: draw-tick 0.45s ease-out backwards;
@@ -665,6 +635,256 @@ body {
 @keyframes draw-tick {
   from { stroke-dashoffset: 16; }
   to   { stroke-dashoffset: 0; }
+}
+
+/* ---------- Desktop ---------- */
+
+/* The background nail shapes only appear on desktop */
+.nails {
+  display: none;
+}
+
+/* Two columns: the message and list on the left, the tagline and form on the
+   right. Everything desktop-only lives in this block, so nothing in here can
+   affect phones or tablets held upright. (The height and pointer checks keep
+   phones held sideways out of it too.) */
+@media (min-width: 900px) and (orientation: landscape) and (min-height: 501px),
+       (min-width: 900px) and (orientation: landscape) and (pointer: fine) {
+
+  /* The layout is ~66rem wide and ~45rem tall, and 1rem is whichever of the
+     two fits, so the page fills the window without scrolling. Smaller numbers
+     than 66 and 45.5 make everything bigger; bigger numbers, smaller. */
+  html {
+    font-size: max(11px, min(100vw / 66, 100vh / 45.5, 24px));
+    font-size: max(11px, min(100vw / 66, 100svh / 45.5, 24px));
+  }
+
+  .frame {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: clip; /* stops a scrollbar flashing up during the fade-in */
+  }
+
+  .announce {
+    position: relative;
+    z-index: 1;
+    padding: 0.7rem 1rem;
+    font-size: 1.05rem;
+    letter-spacing: 0.13em;
+    text-indent: 0.13em;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 27.5rem));
+    justify-content: center;
+    align-items: start;
+    column-gap: 3.5rem;
+    width: 100%;
+    max-width: none;
+    margin: auto 0; /* centres the layout in the space below the top bar */
+    padding: 2rem 2rem 0;
+  }
+
+  .brand,
+  .footer {
+    grid-column: 1 / -1;
+  }
+
+  /* Brand */
+  .brand {
+    margin-bottom: 2.75rem;
+  }
+
+  .brand__logo img {
+    width: 13.25rem;
+  }
+
+  .brand__tagline {
+    margin-top: 0.7rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
+  }
+
+  /* Left column: the top margin centres it against the right column. It's a
+     fixed amount so the left side stays put if form errors appear. */
+  .hero {
+    margin-top: 2.7rem;
+    text-align: left;
+  }
+
+  .hero__lead {
+    font-size: 1.3rem;
+    line-height: 1.5;
+  }
+
+  .hero__title {
+    margin-top: 0.5rem !important;
+    font-size: 4.4rem;
+  }
+
+  .checklist {
+    margin-top: 1.6rem;
+    padding: 0.3rem 1.3rem;
+    border-radius: 1.25rem;
+  }
+
+  .checklist__item {
+    min-height: 3.25rem;
+    gap: 0.95rem;
+    font-size: 1.125rem;
+  }
+
+  /* Right column */
+  .because {
+    margin: 0 0 1.4rem;
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.75;
+    letter-spacing: 0.05em;
+  }
+
+  .because strong {
+    font-weight: inherit;
+  }
+
+  /* min-height is the height of the form, so the card stays the same size
+     (and the page doesn't jump) when "Ticked off." replaces it */
+  .offer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 17.6rem;
+    margin-top: 0;
+    padding: 1.25rem;
+    border-radius: 1.25rem;
+  }
+
+  /* Name and email share a row; everything else takes the full width */
+  .offer__form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .offer__form > * {
+    grid-column: 1 / -1;
+  }
+
+  .offer__form > .field--half {
+    grid-column: auto;
+  }
+
+  .offer__title {
+    margin-bottom: 0.2rem;
+  }
+
+  .field,
+  .btn,
+  .form-error,
+  .offer__fine {
+    margin: 0;
+  }
+
+  .field input {
+    height: 3rem;
+  }
+
+  .field__error {
+    margin: 0.3rem 0 0 0.1rem;
+    font-size: 0.78rem;
+  }
+
+  .btn {
+    height: 3.25rem;
+  }
+
+  .offer__fine {
+    font-size: 0.82rem;
+  }
+
+  /* This padding lines the Instagram button up with where "Join the waitlist"
+     was, so the button changes without moving */
+  .success {
+    padding: 0.68rem 0 0;
+  }
+
+  .success__title {
+    font-size: 1.9rem;
+  }
+
+  .success__text span {
+    display: block; /* one sentence per line */
+  }
+
+  .footer {
+    padding: 2.4rem 0 1.5rem;
+  }
+
+  .footer a {
+    font-size: 1rem;
+  }
+
+  /* Error messages make the form taller, so the space around the footer
+     shrinks to make up for it and the page still fits without scrolling */
+  .page:has([aria-invalid="true"], .form-error:not(:empty)) .footer {
+    padding: 1.1rem 0 0.8rem;
+  }
+
+  /* Background nail shapes. The big ones hug the edges of the window; the two
+     at the top stay close to the logo however wide the window gets. */
+  .nails {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .nail {
+    position: absolute;
+    width: var(--w);
+    height: calc(var(--w) / 0.6);
+    color: var(--blush);
+    --shine: 0.65;
+  }
+
+  .nail--rose {
+    color: #E2D0CC;
+    --shine: 0.4;
+  }
+
+  .nail__shine {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 6.5;
+    stroke-linecap: round;
+    stroke-opacity: var(--shine);
+  }
+
+  .nail--left         { --w: 8.4rem; left: -1.7rem;                top: calc(50% - 13.5rem); rotate: -15deg; }
+  .nail--top-left     { --w: 5.4rem; left: calc(50% - 19.5rem);    top: calc(50% - 16.2rem); rotate: 8deg; }
+  .nail--top-right    { --w: 4.8rem; left: calc(50% + 12.8rem);    top: calc(50% - 17.7rem); rotate: -6deg; }
+  .nail--right        { --w: 8.6rem; right: -1.7rem;               top: calc(50% - 14.3rem); rotate: 18deg; }
+  .nail--bottom-left  { --w: 6.2rem; left: 2.6rem;                 bottom: -3.7rem;          rotate: 12deg; }
+  .nail--bottom-right { --w: 6rem;   right: 2.9rem;                bottom: -5.2rem;          rotate: -14deg; }
+
+  /* The shapes fade in behind the text */
+  .js-anim:not(.is-loaded) .nail {
+    opacity: 0;
+  }
+
+  .is-loaded .nail {
+    animation: nail-in 1.2s 0.15s ease-out backwards;
+  }
+}
+
+@keyframes nail-in {
+  from { opacity: 0; }
 }
 
 /* ---------- Reduced motion ---------- */

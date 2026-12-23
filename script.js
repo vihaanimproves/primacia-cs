@@ -1,8 +1,10 @@
 /* ==========================================================================
    Primacía · Coming Soon
    - Validates the waitlist form
-   - Shows a loading state while the signup is "saved"
-   - Swaps the form for the "Ticked off." message
+   - Sends each signup to Web3Forms, which emails it to you
+   - Shows a loading state while the signup is being sent
+   - Swaps the form for the "Ticked off." message, and turns the button into
+     "Follow @primaciabeauty on Instagram" (a second click opens Instagram)
    - Ticks the third checklist item (only after a successful signup) with a sparkle burst
    ========================================================================== */
 
@@ -10,14 +12,17 @@
   "use strict";
 
   /* ------------------------------------------------------------------------
-     PLACEHOLDER: where signups are sent.
-     Paste the URL your email / waitlist service gives you, for example:
-       "https://formspree.io/f/xxxxxxx"
-       "https://formsubmit.co/ajax/you@yourdomain.com"
-       or your own backend / Mailchimp / Klaviyo endpoint.
-     While this is empty, signups are only simulated so you can test the page.
+     WEB3FORMS: where signups go.
+     Every signup is emailed to the address this access key was created with.
+     The key is meant to sit in your website's code like this: it can only send
+     form emails to you, so it's safe for it to be public.
      ------------------------------------------------------------------------ */
-  const WAITLIST_ENDPOINT = "";
+  const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+  const WEB3FORMS_ACCESS_KEY = "7054a5ae-4385-4c0f-9fd8-24cb41ee030c";
+
+  /** Subject line and sender name of the signup emails you'll receive. */
+  const EMAIL_SUBJECT = "New waitlist signup · Primacía";
+  const EMAIL_FROM_NAME = "Primacía website";
 
   /** The loading state always lasts at least this long, so it feels deliberate. */
   const MIN_LOADING_MS = 1900;
@@ -33,6 +38,8 @@
   const itemStatus = item.querySelector("[data-status]");
   const formError  = document.getElementById("wl-form-error");
   const liveStatus = document.getElementById("wl-status");
+  const joinBtn    = form.querySelector(".btn");
+  const followBtn  = document.getElementById("follow-btn");
 
   const fields = {
     name:  document.getElementById("wl-name"),
@@ -54,21 +61,28 @@
     if (viewport && !/maximum-scale/.test(viewport.content)) viewport.content += ", maximum-scale=1";
   }
 
-  /* ---------- Sending (uses the placeholder above) ---------- */
+  /* ---------- Sending to Web3Forms ---------- */
 
   async function sendToWaitlist(data) {
-    if (!WAITLIST_ENDPOINT) {
-      console.info("[waitlist] No endpoint set yet. This signup would have been sent:", data);
-      return;
-    }
-
-    const res = await fetch(WAITLIST_ENDPOINT, {
+    const res = await fetch(WEB3FORMS_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(data),
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: EMAIL_SUBJECT,
+        from_name: EMAIL_FROM_NAME,
+        ...data,
+      }),
     });
 
-    if (!res.ok) throw new Error(`Waitlist signup failed (${res.status})`);
+    // Web3Forms answers with JSON like { success: true, message: "..." }
+    let result = null;
+    try { result = await res.json(); } catch (_) { /* not JSON */ }
+
+    if (!res.ok || !result || result.success !== true) {
+      const reason = (result && (result.message || (result.body && result.body.message))) || `HTTP ${res.status}`;
+      throw new Error(`Web3Forms signup failed: ${reason}`);
+    }
   }
 
   /* ---------- Validation ---------- */
@@ -151,15 +165,20 @@
 
   /* ---------- Form → "Ticked off." ---------- */
 
+  /* The form fades out around the button, and the Instagram button takes over from
+     exactly where "Join the waitlist" was, so it looks like one button changing. */
   async function showSuccess() {
     const animate = !reduceMotion.matches;
+    const topInCard = (el) => el.getBoundingClientRect().top - offer.getBoundingClientRect().top;
     const startHeight = offer.offsetHeight;
+    const startTop = topInCard(joinBtn);
 
     if (animate) {
-      await form.animate(
+      const aroundButton = [...form.children].filter((el) => el !== joinBtn);
+      await Promise.all(aroundButton.map((el) => el.animate(
         [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-6px)" }],
         { duration: 220, easing: "ease-in", fill: "forwards" }
-      ).finished;
+      ).finished));
     }
 
     form.hidden = true;
@@ -167,14 +186,22 @@
 
     if (animate) {
       const endHeight = offer.offsetHeight;
+      const endTop = topInCard(followBtn);
+      const move = { duration: 450, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" };
+
       const grow = offer.animate(
-        [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
-        { duration: 450, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }
+        [{ height: `${startHeight}px` }, { height: `${endHeight}px` }], move
       );
-      success.animate(
+      followBtn.animate(
+        [{ transform: `translateY(${startTop - endTop}px)` }, { transform: "none" }], move
+      );
+      followBtn.querySelector(".btn__label").animate(
+        [{ opacity: 0, transform: "translateY(70%)" }, { opacity: 1, transform: "none" }], move
+      );
+      [...success.children].filter((el) => el !== followBtn).forEach((el) => el.animate(
         [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
         { duration: 420, delay: 160, easing: "ease-out", fill: "backwards" }
-      );
+      ));
       await grow.finished;
     }
 
@@ -314,12 +341,11 @@
     busy = true;
     setLoading(true);
 
+    // These are the fields you'll see in each signup email
     const data = {
       name: fields.name.value.trim(),
       email: fields.email.value.trim(),
-      phone: fields.phone.value.trim(),
-      source: "coming-soon-page",
-      signedUpAt: new Date().toISOString(),
+      phone: fields.phone.value.trim() || "Not given",
     };
 
     // Bots that fill the hidden field get the same experience, but nothing is sent.
