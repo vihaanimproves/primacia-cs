@@ -40,7 +40,17 @@
       <svg class="nail nail--bottom-right" focusable="false"><use href="#nail"/></svg>
     </div>
 
-    <div class="announce" role="note">Coming soon</div>
+    <!-- Moving strip: write each phrase once here, script.js repeats the set across the bar.
+         To add or remove a phrase, add or remove a line. -->
+    <div class="announce" role="note">
+      <div class="announce__strip" id="announce-strip">
+        <div class="announce__set">
+          <span class="announce__item">Coming soon</span>
+          <span class="announce__item">10% off your first set</span>
+          <span class="announce__item">Handmade press-on nails</span>
+        </div>
+      </div>
+    </div>
 
     <main class="page">
 
@@ -57,8 +67,8 @@
 
       <!-- Hero -->
       <section class="hero">
-        <p class="hero__lead reveal" style="--i: 3">Stop saving the good stuff for later.</p>
-        <p class="hero__lead reveal" style="--i: 4">From today</p>
+        <p class="hero__lead reveal" style="--i: 3">Stop Saving The Good Stuff For Later.</p>
+        <p class="hero__lead reveal" style="--i: 4">From Today</p>
         <p class="hero__title reveal" style="--i: 5">First<span class="hero__colon" aria-hidden="true"></span><span class="sr-only"> : </span>You</p>
       </section>
 
@@ -68,20 +78,20 @@
           <span class="tick" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M7.2 12.4l3.1 3.1 6.5-6.6"/></svg>
           </span>
-          <span><span class="sr-only">Done: </span>Wear that new dress</span>
+          <span><span class="sr-only">Done: </span>Wear That New Dress</span>
         </li>
         <li class="checklist__item is-done" data-preticked>
           <span class="tick" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M7.2 12.4l3.1 3.1 6.5-6.6"/></svg>
           </span>
-          <span><span class="sr-only">Done: </span>Buy yourself flowers</span>
+          <span><span class="sr-only">Done: </span>Buy Yourself Flowers</span>
         </li>
         <!-- Only ticked by script.js after a successful signup -->
         <li class="checklist__item" id="waitlist-item">
           <span class="tick" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M7.2 12.4l3.1 3.1 6.5-6.6"/></svg>
           </span>
-          <span><span class="sr-only" data-status>Not done yet: </span>Join the waitlist. We’re opening soon.</span>
+          <span><span class="sr-only" data-status>Not done yet: </span>Join The Waitlist. We’re Opening Soon.</span>
         </li>
       </ul>
 

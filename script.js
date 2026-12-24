@@ -6,6 +6,7 @@
    - Swaps the form for the "Ticked off." message, and turns the button into
      "Follow @primaciabeauty on Instagram" (a second click opens Instagram)
    - Ticks the third checklist item (only after a successful signup) with a sparkle burst
+   - Repeats the phrases across the top bar so they scroll as one endless strip
    ========================================================================== */
 
 (() => {
@@ -374,4 +375,29 @@
   Promise.race([fontsReady, wait(700)]).then(() => {
     document.documentElement.classList.add("is-loaded");
   });
+
+  /* ---------- Moving strip in the top bar ---------- */
+
+  const strip = document.getElementById("announce-strip");
+
+  // Repeat the set of phrases until it covers the bar, plus one spare so there's
+  // never a gap at the right-hand edge while the strip slides left by one set.
+  function fillStrip() {
+    const firstSet = strip.firstElementChild;
+    strip.classList.add("is-rolling");
+    const setWidth = firstSet.getBoundingClientRect().width;
+    if (!setWidth) return;
+
+    const needed = Math.ceil(window.innerWidth / setWidth) + 1;
+    while (strip.children.length < needed) {
+      const copy = firstSet.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true"); // screen readers only hear it once
+      strip.appendChild(copy);
+    }
+    strip.style.setProperty("--copies", strip.children.length);
+  }
+
+  fillStrip();
+  fontsReady.then(fillStrip); // the text can change width once the font arrives
+  window.addEventListener("resize", fillStrip);
 })();

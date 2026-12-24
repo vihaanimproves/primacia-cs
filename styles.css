@@ -90,10 +90,60 @@ body {
   text-transform: uppercase;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.3em;
-  text-indent: 0.3em; /* balances the trailing letter-space so it sits truly centred */
-  padding: 0.75rem 1rem;
+  letter-spacing: 0.1em;
+  padding: 0.75rem 0;
   line-height: 1.2;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* The moving strip. script.js fills it with enough copies of the set of phrases
+   to cover the bar, then it slides left by exactly one set and starts again,
+   which looks like one endless strip. */
+.announce__strip {
+  transition: opacity 0.6s ease;
+}
+
+/* If the script can't run, the bar just says the first phrase, centred */
+.announce__strip:not(.is-rolling) .announce__item + .announce__item {
+  display: none;
+}
+
+.js-anim:not(.is-loaded) .announce__strip {
+  opacity: 0;
+}
+
+.announce__strip.is-rolling {
+  display: flex;
+  width: max-content;
+  /* 16s is how long all the phrases take to pass once: smaller is faster */
+  animation: announce-roll 16s linear infinite;
+}
+
+.is-rolling .announce__set {
+  flex: none;
+  display: flex;
+}
+
+.is-rolling .announce__item {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+/* Little tilted nail between the words */
+.is-rolling .announce__item::after {
+  content: "";
+  width: 0.48em;
+  height: 0.76em;
+  margin: 0 1.6em 0 1.5em; /* the letter-spacing after the text makes up the difference */
+  border-radius: 50% / 58% 58% 42% 42%;
+  background: currentColor;
+  rotate: 18deg;
+}
+
+@keyframes announce-roll {
+  to { transform: translateX(calc(-100% / var(--copies, 1))); }
 }
 
 /* ---------- Content column (centred) ---------- */
@@ -669,10 +719,8 @@ body {
   .announce {
     position: relative;
     z-index: 1;
-    padding: 0.7rem 1rem;
+    padding: 0.7rem 0;
     font-size: 1.05rem;
-    letter-spacing: 0.13em;
-    text-indent: 0.13em;
   }
 
   .page {
@@ -890,6 +938,12 @@ body {
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
+  /* The top bar stands still, nudged in so the text doesn't touch the edge */
+  .announce__strip.is-rolling {
+    animation: none;
+    margin-left: 1.5em;
+  }
+
   *,
   *::before,
   *::after {
